@@ -1,0 +1,25 @@
+try:
+    file = open("attendance.txt", "w", encoding="utf-8")
+    students = [
+        "Ali:Hazir\n",
+        "Sara:Ghayeb\n",
+        "Reza:Hazir\n",
+        "Zahra:Hazir\n"
+    ]
+    file.writelines(students)
+    file.close()
+
+    file = open("attendance.txt", "r", encoding="utf-8")
+    content = file.read()
+    file.close()
+
+    student_count = len(content.splitlines())
+
+    print("Mohtavaye file attendance.txt:")
+    print(content)
+    print("Tedade daneshjoyane sabt shode:", student_count)
+
+except FileNotFoundError:
+    print("Khata: File morede nazar yaft nashod.")
+except Exception as e:
+    print("Yek khata rokh dad ast:", e)
